@@ -1,0 +1,298 @@
+{
+  "terrain_types": {
+    "0": {
+      "id": 0,
+      "name": "void",
+      "symbol": " ",
+      "color": [0, 0, 0],
+      "walkable": false
+    },
+    "1": {
+      "id": 1,
+      "name": "grass",
+      "symbol": ".",
+      "color": [34, 139, 34],
+      "walkable": true
+    },
+    "2": {
+      "id": 2,
+      "name": "tall_grass",
+      "symbol": "\"",
+      "color": [50, 205, 50],
+      "walkable": true
+    },
+    "3": {
+      "id": 3,
+      "name": "water",
+      "symbol": "~",
+      "color": [68, 136, 255],
+      "walkable": false
+    },
+    "4": {
+      "id": 4,
+      "name": "tree",
+      "symbol": "♣",
+      "color": [0, 100, 0],
+      "walkable": false
+    },
+    "5": {
+      "id": 5,
+      "name": "rock",
+      "symbol": "○",
+      "color": [128, 128, 128],
+      "walkable": false
+    },
+    "6": {
+      "id": 6,
+      "name": "path",
+      "symbol": "·",
+      "color": [210, 180, 140],
+      "walkable": true
+    },
+    "7": {
+      "id": 7,
+      "name": "sand",
+      "symbol": ":",
+      "color": [244, 164, 96],
+      "walkable": true
+    },
+    "8": {
+      "id": 8,
+      "name": "flower",
+      "symbol": "*",
+      "color": [255, 192, 203],
+      "walkable": true
+    },
+    "9": {
+      "id": 9,
+      "name": "mountain",
+      "symbol": "▲",
+      "color": [105, 105, 105],
+      "walkable": false
+    }
+  },
+  "object_types": {
+    "0": {
+      "id": 0,
+      "name": "none",
+      "symbol": "",
+      "color": [0, 0, 0],
+      "walkable": true,
+      "interact": false
+    },
+    "1": {
+      "id": 1,
+      "name": "sign",
+      "symbol": "▪",
+      "color": [139, 69, 19],
+      "walkable": false,
+      "interact": true,
+      "message": "Welcome to the adventure!"
+    },
+    "2": {
+      "id": 2,
+      "name": "door_closed",
+      "symbol": "+",
+      "color": [101, 67, 33],
+      "walkable": false,
+      "interact": true,
+      "action": "open"
+    },
+    "3": {
+      "id": 3,
+      "name": "door_open",
+      "symbol": "/",
+      "color": [101, 67, 33],
+      "walkable": true,
+      "interact": false
+    },
+    "4": {
+      "id": 4,
+      "name": "chest_closed",
+      "symbol": "□",
+      "color": [218, 165, 32],
+      "walkable": false,
+      "interact": true,
+      "action": "open",
+      "contains": "item"
+    },
+    "5": {
+      "id": 5,
+      "name": "chest_open",
+      "symbol": "▫",
+      "color": [218, 165, 32],
+      "walkable": true,
+      "interact": false
+    },
+    "6": {
+      "id": 6,
+      "name": "pokeball_item",
+      "symbol": "o",
+      "color": [255, 0, 0],
+      "walkable": true,
+      "interact": true,
+      "pickup": true,
+      "item_type": "pokeball"
+    },
+    "7": {
+      "id": 7,
+      "name": "potion_item",
+      "symbol": "!",
+      "color": [255, 105, 180],
+      "walkable": true,
+      "interact": true,
+      "pickup": true,
+      "item_type": "potion"
+    }
+  },
+  "npc_types": {
+    "0": {
+      "id": 0,
+      "name": "none"
+    },
+    "1": {
+      "id": 1,
+      "name": "trainer_basic",
+      "symbol": "T",
+      "color": [255, 215, 0],
+      "dialog": "Want to battle?",
+      "team": ["sparkrat", "flamepup"],
+      "defeated_dialog": "You're strong!",
+      "ai_strategy": {"strategy": "balanced"}
+    },
+    "2": {
+      "id": 2,
+      "name": "trainer_advanced",
+      "symbol": "T",
+      "color": [255, 140, 0],
+      "dialog": "I've been training hard!",
+      "team": ["voltmouse", "aquatick", "leafwig"],
+      "defeated_dialog": "I need to train more...",
+      "ai_strategy": {"strategy": "smart"}
+    },
+    "3": {
+      "id": 3,
+      "name": "healer",
+      "symbol": "H",
+      "color": [255, 192, 203],
+      "dialog": "Let me heal your creatures!",
+      "action": "heal"
+    },
+    "4": {
+      "id": 4,
+      "name": "shopkeeper",
+      "symbol": "S",
+      "color": [100, 149, 237],
+      "dialog": "Welcome to the shop!",
+      "action": "shop"
+    },
+    "5": {
+      "id": 5,
+      "name": "npc_friendly",
+      "symbol": "N",
+      "color": [176, 224, 230],
+      "dialog": "Hello there! Nice day, isn't it?",
+      "action": "chat"
+    }
+  },
+  "encounter_groups": {
+    "0": {
+      "id": 0,
+      "name": "none",
+      "creatures": [],
+      "encounter_rate": 0
+    },
+    "1": {
+      "id": 1,
+      "name": "route_1_common",
+      "creatures": [
+        {"species": "sparkrat", "weight": 40, "min_level": 2, "max_level": 4},
+        {"species": "flamepup", "weight": 30, "min_level": 2, "max_level": 4},
+        {"species": "aquatick", "weight": 30, "min_level": 2, "max_level": 5}
+      ],
+      "encounter_rate": 0.15
+    },
+    "2": {
+      "id": 2,
+      "name": "route_1_rare",
+      "creatures": [
+        {"species": "leafwig", "weight": 50, "min_level": 3, "max_level": 5},
+        {"species": "stonebug", "weight": 50, "min_level": 3, "max_level": 6}
+      ],
+      "encounter_rate": 0.05
+    },
+    "3": {
+      "id": 3,
+      "name": "water_encounters",
+      "creatures": [
+        {"species": "aquatick", "weight": 70, "min_level": 3, "max_level": 6},
+        {"species": "tideaura", "weight": 30, "min_level": 5, "max_level": 8}
+      ],
+      "encounter_rate": 0.25
+    },
+    "4": {
+      "id": 4,
+      "name": "forest_encounters",
+      "creatures": [
+        {"species": "leafwig", "weight": 60, "min_level": 4, "max_level": 7},
+        {"species": "vinestrider", "weight": 20, "min_level": 6, "max_level": 9},
+        {"species": "flamepup", "weight": 20, "min_level": 3, "max_level": 5}
+      ],
+      "encounter_rate": 0.20
+    },
+    "5": {
+      "id": 5,
+      "name": "mountain_encounters",
+      "creatures": [
+        {"species": "stonebug", "weight": 60, "min_level": 5, "max_level": 8},
+        {"species": "boulderback", "weight": 30, "min_level": 7, "max_level": 10},
+        {"species": "sparkrat", "weight": 10, "min_level": 4, "max_level": 6}
+      ],
+      "encounter_rate": 0.18
+    }
+  },
+  "event_types": {
+    "0": {
+      "id": 0,
+      "name": "none"
+    },
+    "1": {
+      "id": 1,
+      "name": "heal_spot",
+      "message": "You feel rejuvenated!",
+      "effect": "heal_all"
+    },
+    "2": {
+      "id": 2,
+      "name": "trap",
+      "message": "It's a trap! Your creatures took damage!",
+      "effect": "damage_all",
+      "damage_percent": 0.1
+    },
+    "3": {
+      "id": 3,
+      "name": "item_pokeball",
+      "message": "You found a Pokeball!",
+      "effect": "give_item",
+      "item_type": "pokeball",
+      "amount": 1
+    },
+    "4": {
+      "id": 4,
+      "name": "item_potion",
+      "message": "You found a Potion!",
+      "effect": "give_item",
+      "item_type": "potion",
+      "amount": 1
+    },
+    "5": {
+      "id": 5,
+      "name": "warp_point",
+      "message": "You've been teleported!",
+      "effect": "warp",
+      "target_map": "route1",
+      "target_x": 10,
+      "target_y": 10
+    }
+  }
+}

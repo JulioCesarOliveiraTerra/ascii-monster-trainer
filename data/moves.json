@@ -1,0 +1,304 @@
+{
+  "tackle": {
+    "name": "Tackle",
+    "element_type": "Normal",
+    "power": 40,
+    "accuracy": 100,
+    "is_physical": true,
+    "description": "Um ataque físico básico."
+  },
+  "scratch": {
+    "name": "Scratch",
+    "element_type": "Normal",
+    "power": 40,
+    "accuracy": 100,
+    "is_physical": true,
+    "description": "Arranha o oponente com garras afiadas."
+  },
+  "ember": {
+    "name": "Ember",
+    "element_type": "Fire",
+    "power": 40,
+    "accuracy": 100,
+    "is_physical": false,
+    "description": "Ataca com pequenas chamas."
+  },
+  "flame_burst": {
+    "name": "Flame Burst",
+    "element_type": "Fire",
+    "power": 70,
+    "accuracy": 100,
+    "is_physical": false,
+    "description": "Explosão de chamas poderosa."
+  },
+  "water_gun": {
+    "name": "Water Gun",
+    "element_type": "Water",
+    "power": 40,
+    "accuracy": 100,
+    "is_physical": false,
+    "description": "Dispara um jato de água."
+  },
+  "aqua_tail": {
+    "name": "Aqua Tail",
+    "element_type": "Water",
+    "power": 70,
+    "accuracy": 90,
+    "is_physical": true,
+    "description": "Ataca com uma cauda aquosa."
+  },
+  "vine_whip": {
+    "name": "Vine Whip",
+    "element_type": "Grass",
+    "power": 45,
+    "accuracy": 100,
+    "is_physical": true,
+    "description": "Chicoteia o oponente com vinhas."
+  },
+  "razor_leaf": {
+    "name": "Razor Leaf",
+    "element_type": "Grass",
+    "power": 55,
+    "accuracy": 95,
+    "is_physical": true,
+    "description": "Lança folhas afiadas como lâminas."
+  },
+  "thunder_shock": {
+    "name": "Thunder Shock",
+    "element_type": "Electric",
+    "power": 40,
+    "accuracy": 100,
+    "is_physical": false,
+    "description": "Ataque elétrico básico."
+  },
+  "spark": {
+    "name": "Spark",
+    "element_type": "Electric",
+    "power": 65,
+    "accuracy": 100,
+    "is_physical": true,
+    "description": "Investida elétrica."
+  },
+  "rock_throw": {
+    "name": "Rock Throw",
+    "element_type": "Rock",
+    "power": 50,
+    "accuracy": 90,
+    "is_physical": true,
+    "description": "Arremessa pedras no oponente."
+  },
+  "stone_edge": {
+    "name": "Stone Edge",
+    "element_type": "Rock",
+    "power": 80,
+    "accuracy": 80,
+    "is_physical": true,
+    "description": "Ataca com pedras pontiagudas."
+  },
+  "confusion": {
+    "name": "Confusion",
+    "element_type": "Psychic",
+    "power": 50,
+    "accuracy": 100,
+    "is_physical": false,
+    "description": "Ataque psíquico que pode confundir."
+  },
+  "bite": {
+    "name": "Bite",
+    "element_type": "Dark",
+    "power": 60,
+    "accuracy": 100,
+    "is_physical": true,
+    "description": "Morde o oponente com força."
+  },
+  "heart_swap": {
+    "name": "Heart Swap",
+    "element_type": "Psychic",
+    "power": 0,
+    "accuracy": 100,
+    "is_physical": false,
+    "description": "Troca o HP atual com o oponente.",
+    "script": "swap_stats(attacker, defender, 'hp', battle)",
+    "script_timing": "instead_damage"
+  },
+  "mean_look": {
+    "name": "Mean Look",
+    "element_type": "Normal",
+    "power": 0,
+    "accuracy": 100,
+    "is_physical": false,
+    "description": "Impede o oponente de fugir ou trocar.",
+    "script": "prevent_action(battle, 'flee'); prevent_action(battle, 'switch'); battle.add_log(f'{defender.name} não pode mais fugir ou trocar!')",
+    "script_timing": "instead_damage"
+  },
+  "power_swap": {
+    "name": "Power Swap",
+    "element_type": "Psychic",
+    "power": 0,
+    "accuracy": 100,
+    "is_physical": false,
+    "description": "Troca o Attack com o oponente.",
+    "script": "swap_stats(attacker, defender, 'attack', battle)",
+    "script_timing": "instead_damage"
+  },
+  "guard_swap": {
+    "name": "Guard Swap",
+    "element_type": "Psychic",
+    "power": 0,
+    "accuracy": 100,
+    "is_physical": false,
+    "description": "Troca o Defense com o oponente.",
+    "script": "swap_stats(attacker, defender, 'defense', battle)",
+    "script_timing": "instead_damage"
+  },
+  "speed_swap": {
+    "name": "Speed Swap",
+    "element_type": "Psychic",
+    "power": 0,
+    "accuracy": 100,
+    "is_physical": false,
+    "description": "Troca o Speed com o oponente.",
+    "script": "swap_stats(attacker, defender, 'speed', battle)",
+    "script_timing": "instead_damage"
+  },
+  "drain_punch": {
+    "name": "Drain Punch",
+    "element_type": "Normal",
+    "power": 60,
+    "accuracy": 100,
+    "is_physical": true,
+    "description": "Drena HP do oponente. Restaura 50% do dano causado.",
+    "script": "heal_amount = int(damage * 0.5); heal_creature(attacker, heal_amount, battle)",
+    "script_timing": "after_damage"
+  },
+  "leech_life": {
+    "name": "Leech Life",
+    "element_type": "Normal",
+    "power": 40,
+    "accuracy": 100,
+    "is_physical": true,
+    "description": "Drena HP do oponente. Restaura 75% do dano causado.",
+    "script": "heal_amount = int(damage * 0.75); heal_creature(attacker, heal_amount, battle)",
+    "script_timing": "after_damage"
+  },
+  "growl": {
+    "name": "Growl",
+    "element_type": "Normal",
+    "power": 0,
+    "accuracy": 100,
+    "is_physical": false,
+    "description": "Diminui o Attack do oponente.",
+    "script": "apply_stat_change(defender, 'attack', 0.75, battle)",
+    "script_timing": "instead_damage"
+  },
+  "tail_whip": {
+    "name": "Tail Whip",
+    "element_type": "Normal",
+    "power": 0,
+    "accuracy": 100,
+    "is_physical": false,
+    "description": "Diminui o Defense do oponente.",
+    "script": "apply_stat_change(defender, 'defense', 0.75, battle)",
+    "script_timing": "instead_damage"
+  },
+  "string_shot": {
+    "name": "String Shot",
+    "element_type": "Normal",
+    "power": 0,
+    "accuracy": 100,
+    "is_physical": false,
+    "description": "Diminui o Speed do oponente.",
+    "script": "apply_stat_change(defender, 'speed', 0.75, battle)",
+    "script_timing": "instead_damage"
+  },
+  "swords_dance": {
+    "name": "Swords Dance",
+    "element_type": "Normal",
+    "power": 0,
+    "accuracy": 100,
+    "is_physical": false,
+    "description": "Aumenta drasticamente o próprio Attack.",
+    "script": "apply_stat_change(attacker, 'attack', 1.5, battle)",
+    "script_timing": "instead_damage"
+  },
+  "iron_defense": {
+    "name": "Iron Defense",
+    "element_type": "Normal",
+    "power": 0,
+    "accuracy": 100,
+    "is_physical": false,
+    "description": "Aumenta drasticamente o próprio Defense.",
+    "script": "apply_stat_change(attacker, 'defense', 1.5, battle)",
+    "script_timing": "instead_damage"
+  },
+  "agility": {
+    "name": "Agility",
+    "element_type": "Normal",
+    "power": 0,
+    "accuracy": 100,
+    "is_physical": false,
+    "description": "Aumenta drasticamente o próprio Speed.",
+    "script": "apply_stat_change(attacker, 'speed', 1.5, battle)",
+    "script_timing": "instead_damage"
+  },
+  "final_gambit": {
+    "name": "Final Gambit",
+    "element_type": "Normal",
+    "power": 0,
+    "accuracy": 100,
+    "is_physical": true,
+    "description": "Causa dano igual ao HP atual do usuário, mas o usuário desmaia.",
+    "script": "damage = attacker.stats.hp; apply_damage(defender, damage, battle); attacker.stats.hp = 0; battle.add_log(f'{attacker.name} usou toda sua energia!')",
+    "script_timing": "instead_damage"
+  },
+  "destiny_bond": {
+    "name": "Destiny Bond",
+    "element_type": "Dark",
+    "power": 0,
+    "accuracy": 100,
+    "is_physical": false,
+    "description": "Se o usuário desmaiar neste turno, o oponente também desmaia.",
+    "script": "add_status_effect(attacker, 'destiny_bond', 1, battle)",
+    "script_timing": "instead_damage"
+  },
+  "recoil_tackle": {
+    "name": "Recoil Tackle",
+    "element_type": "Normal",
+    "power": 90,
+    "accuracy": 100,
+    "is_physical": true,
+    "description": "Ataque poderoso, mas o usuário toma 25% do dano como recoil.",
+    "script": "recoil = int(damage * 0.25); apply_damage(attacker, recoil, battle)",
+    "script_timing": "after_damage"
+  },
+  "lucky_punch": {
+    "name": "Lucky Punch",
+    "element_type": "Normal",
+    "power": 40,
+    "accuracy": 100,
+    "is_physical": true,
+    "description": "Ataque com 30% de chance de acerto crítico (2x dano).",
+    "script": "if random_chance(30): ctx.damage = damage * 2; battle.add_log('Acerto crítico!')",
+    "script_timing": "before_damage"
+  },
+  "burn_attack": {
+    "name": "Burn Attack",
+    "element_type": "Fire",
+    "power": 50,
+    "accuracy": 100,
+    "is_physical": false,
+    "description": "Ataque de fogo com 20% de chance de queimar o oponente.",
+    "script": "if random_chance(20): add_status_effect(defender, 'burn', 3, battle)",
+    "script_timing": "after_damage"
+  },
+  "paralyze_shock": {
+    "name": "Paralyze Shock",
+    "element_type": "Electric",
+    "power": 50,
+    "accuracy": 100,
+    "is_physical": false,
+    "description": "Choque elétrico com 30% de chance de paralisar.",
+    "script": "if random_chance(30): add_status_effect(defender, 'paralysis', -1, battle); apply_stat_change(defender, 'speed', 0.5, battle)",
+    "script_timing": "after_damage"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "_comment": "Metadados de mapas. Os layouts estão em arquivos .txt separados em data/maps/",
+
+  "starter_map": {
+    "name": "Route 1",
+    "description": "A peaceful route where trainers begin their journey",
+    "layout_file": null,
+    "procedural": true,
+    "width": 60,
+    "height": 40,
+    "encounters": {
+      "enabled": true,
+      "creatures": ["sparkrat", "flamepup", "aquatick", "leafwig"],
+      "min_level": 3,
+      "max_level": 7
+    },
+    "npcs": []
+  },
+
+  "test_dungeon": {
+    "name": "Test Dungeon",
+    "description": "A test dungeon for development",
+    "layout_file": "dungeon1.txt",
+    "procedural": false,
+    "width": 30,
+    "height": 13,
+    "encounters": {
+      "enabled": true,
+      "creatures": ["stonebug"],
+      "min_level": 5,
+      "max_level": 10
+    },
+    "npcs": []
+  }
+}

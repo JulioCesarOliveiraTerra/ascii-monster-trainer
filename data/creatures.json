@@ -1,0 +1,312 @@
+{
+  "sparkrat": {
+    "name": "Sparkrat",
+    "symbol": "r",
+    "color": [255, 255, 100],
+    "element_type": "Electric",
+    "base_stats": {
+      "hp": 30,
+      "attack": 12,
+      "defense": 10,
+      "speed": 15,
+      "special_attack": 14,
+      "special_defense": 10
+    },
+    "evolution_level": 16,
+    "evolves_into": "voltmouse",
+    "description": "Um pequeno roedor com eletricidade estática.",
+    "ascii_art": [
+      "   (\\__/)  ",
+      "  (o . o)  ",
+      "  (\") (\")~",
+      "    ~~~    "
+    ],
+    "color_map": [
+      "   yYYYy   ",
+      "  y00200y  ",
+      "  yyyyyy Y ",
+      "    YYY    "
+    ],
+    "default_moves": ["tackle", "thunder_shock"],
+    "ai_strategy": {"strategy": "smart"}
+  },
+  "voltmouse": {
+    "name": "Voltmouse",
+    "symbol": "R",
+    "color": [255, 255, 50],
+    "element_type": "Electric",
+    "base_stats": {
+      "hp": 50,
+      "attack": 20,
+      "defense": 18,
+      "speed": 25,
+      "special_attack": 24,
+      "special_defense": 18
+    },
+    "evolution_level": null,
+    "evolves_into": null,
+    "description": "Evolução do Sparkrat. Seus bigodes geram faíscas.",
+    "ascii_art": [
+      "   /\\_/\\   ",
+      "  (O . O)  ",
+      "  > ~~~ <  ",
+      "  /|   |\\  "
+    ],
+    "color_map": [
+      "   YYYYY   ",
+      "  Y00200Y  ",
+      "  YYYYYY Y ",
+      "  yy   yy  "
+    ],
+    "default_moves": ["tackle", "thunder_shock", "spark"],
+    "ai_strategy": {"strategy": "type_specialist"}
+  },
+  "flamepup": {
+    "name": "Flamepup",
+    "symbol": "d",
+    "color": [255, 100, 50],
+    "element_type": "Fire",
+    "base_stats": {
+      "hp": 35,
+      "attack": 15,
+      "defense": 12,
+      "speed": 12,
+      "special_attack": 13,
+      "special_defense": 12
+    },
+    "evolution_level": 18,
+    "evolves_into": "blazehound",
+    "description": "Um filhote canino com chamas na cauda.",
+    "ascii_art": [
+      "  /\\_/\\    ",
+      " ( ^.^ )   ",
+      "  ) ~ (    ",
+      " /|~o~|\\   "
+    ],
+    "color_map": [
+      "  oOoOo    ",
+      " o 020 o   ",
+      "  o o o    ",
+      " oo RRRoo  "
+    ],
+    "default_moves": ["tackle", "ember"],
+    "ai_strategy": {"strategy": "balanced"}
+  },
+  "blazehound": {
+    "name": "Blazehound",
+    "symbol": "D",
+    "color": [255, 50, 0],
+    "element_type": "Fire",
+    "base_stats": {
+      "hp": 60,
+      "attack": 25,
+      "defense": 22,
+      "speed": 20,
+      "special_attack": 23,
+      "special_defense": 22
+    },
+    "evolution_level": null,
+    "evolves_into": null,
+    "description": "Evolução do Flamepup. Seu rugido solta labaredas.",
+    "ascii_art": [
+      " o /\\_/\\ o ",
+      "o ( O.O) o",
+      "  > ooo <  ",
+      " /|oRRo|\\  "
+    ],
+    "color_map": [
+      " R RRRRR R ",
+      "R R 0R0 RR",
+      "  R RRR R  ",
+      " rrrRRRrrr "
+    ],
+    "default_moves": ["tackle", "ember", "flame_burst"],
+    "ai_strategy": {"strategy": "aggressive"}
+  },
+  "aquatick": {
+    "name": "Aquatick",
+    "symbol": "t",
+    "color": [100, 150, 255],
+    "element_type": "Water",
+    "base_stats": {
+      "hp": 32,
+      "attack": 10,
+      "defense": 14,
+      "speed": 13,
+      "special_attack": 15,
+      "special_defense": 14
+    },
+    "evolution_level": 16,
+    "evolves_into": "tideaura",
+    "description": "Uma criatura aquática com tentáculos pequenos.",
+    "ascii_art": [
+      "   .---.   ",
+      "  ( o.o )  ",
+      "  \\~~~~~/  ",
+      " ~~|  |~~  "
+    ],
+    "color_map": [
+      "   bBBBb   ",
+      "  b 020 b  ",
+      "  bCCCCCb  ",
+      " CC B  BCC "
+    ],
+    "default_moves": ["tackle", "water_gun"],
+    "ai_strategy": {"strategy": "defensive"}
+  },
+  "tideaura": {
+    "name": "Tideaura",
+    "symbol": "T",
+    "color": [50, 100, 255],
+    "element_type": "Water",
+    "base_stats": {
+      "hp": 55,
+      "attack": 18,
+      "defense": 24,
+      "speed": 22,
+      "special_attack": 26,
+      "special_defense": 24
+    },
+    "evolution_level": null,
+    "evolves_into": null,
+    "description": "Evolução do Aquatick. Controla correntes de água.",
+    "ascii_art": [
+      " ~~.---.~~ ",
+      "~~(=O.O=)~",
+      " ~~\\===~/~~",
+      "~~||| |||~~"
+    ],
+    "color_map": [
+      " CCBBBBBCC ",
+      "CCB 0B0 BCC",
+      " CCBBBBBCC ",
+      "CCbbb bbbCC"
+    ],
+    "default_moves": ["tackle", "water_gun", "aqua_tail"],
+    "ai_strategy": {"strategy": "adaptive"}
+  },
+  "leafwig": {
+    "name": "Leafwig",
+    "symbol": "w",
+    "color": [100, 255, 100],
+    "element_type": "Grass",
+    "base_stats": {
+      "hp": 34,
+      "attack": 11,
+      "defense": 13,
+      "speed": 11,
+      "special_attack": 14,
+      "special_defense": 13
+    },
+    "evolution_level": 17,
+    "evolves_into": "vinestrider",
+    "description": "Um graveto vivo coberto de folhas.",
+    "ascii_art": [
+      "  \\  |  /  ",
+      " --<o.o>-- ",
+      "  /  |  \\  ",
+      "     ||    "
+    ],
+    "color_map": [
+      "  L  L  L  ",
+      " gg 020 gg ",
+      "  L  n  L  ",
+      "     nn    "
+    ],
+    "default_moves": ["tackle", "vine_whip"],
+    "ai_strategy": {"strategy": "balanced"}
+  },
+  "vinestrider": {
+    "name": "Vinestrider",
+    "symbol": "W",
+    "color": [50, 200, 50],
+    "element_type": "Grass",
+    "base_stats": {
+      "hp": 58,
+      "attack": 19,
+      "defense": 23,
+      "speed": 19,
+      "special_attack": 24,
+      "special_defense": 23
+    },
+    "evolution_level": null,
+    "evolves_into": null,
+    "description": "Evolução do Leafwig. Suas vinhas podem alcançar longas distâncias.",
+    "ascii_art": [
+      " \\\\ | | // ",
+      "--<  O  >--",
+      " // | | \\\\ ",
+      "   /||\\    "
+    ],
+    "color_map": [
+      " LL G G LL ",
+      "GG  0G0  GG",
+      " LL n n LL ",
+      "   gnng    "
+    ],
+    "default_moves": ["tackle", "vine_whip", "razor_leaf"],
+    "ai_strategy": {"strategy": "smart"}
+  },
+  "stonebug": {
+    "name": "Stonebug",
+    "symbol": "b",
+    "color": [150, 150, 150],
+    "element_type": "Rock",
+    "base_stats": {
+      "hp": 40,
+      "attack": 14,
+      "defense": 18,
+      "speed": 8,
+      "special_attack": 10,
+      "special_defense": 15
+    },
+    "evolution_level": 20,
+    "evolves_into": "boulderback",
+    "description": "Um inseto com carapaça rochosa.",
+    "ascii_art": [
+      "  .===.    ",
+      " ((o.o))   ",
+      "  '==='    ",
+      "  || ||    "
+    ],
+    "color_map": [
+      "  2NNN2    ",
+      " NN020NN   ",
+      "  2NNN2    ",
+      "  nn nn    "
+    ],
+    "default_moves": ["tackle", "rock_throw"],
+    "ai_strategy": {"strategy": "defensive"}
+  },
+  "boulderback": {
+    "name": "Boulderback",
+    "symbol": "B",
+    "color": [100, 100, 100],
+    "element_type": "Rock",
+    "base_stats": {
+      "hp": 70,
+      "attack": 24,
+      "defense": 32,
+      "speed": 14,
+      "special_attack": 18,
+      "special_defense": 26
+    },
+    "evolution_level": null,
+    "evolves_into": null,
+    "description": "Evolução do Stonebug. Sua carapaça pode resistir a explosões.",
+    "ascii_art": [
+      " .=====.   ",
+      "(((O . O)))",
+      " '====='   ",
+      "  |||||    "
+    ],
+    "color_map": [
+      " 1NNNNN1   ",
+      "NNN0 2 0NNN",
+      " 1NNNNN1   ",
+      "  nnnnn    "
+    ],
+    "default_moves": ["tackle", "rock_throw", "stone_edge"],
+    "ai_strategy": {"strategy": "high_power"}
+  }
+}

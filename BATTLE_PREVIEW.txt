@@ -1,0 +1,137 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                  ASCII MONSTER TRAINER - BATTLE PREVIEW                      ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+Assim ficam as batalhas com o novo sistema de arte ASCII:
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃                                                                              ┃
+┃                 ┌──────────────────────────────┐                            ┃
+┃                 │   SELVAGEM: Flamepup Lv.5   │                            ┃
+┃                 │                              │                            ┃
+┃                 │         /\_/\                │                            ┃
+┃                 │        ( ^.^)                │                            ┃
+┃                 │         ) ~ (                │                            ┃
+┃                 │        /|~λ~|\               │                            ┃
+┃                 │                              │                            ┃
+┃                 │  HP: 25/35                   │                            ┃
+┃                 │  ██████████████░░░░          │                            ┃
+┃                 └──────────────────────────────┘                            ┃
+┃                                                                              ┃
+┃                                                                              ┃
+┃                                                                              ┃
+┃                                                                              ┃
+┃                 ┌──────────────────────────────┐                            ┃
+┃                 │    SEU: Sparky Lv.5          │                            ┃
+┃                 │                              │                            ┃
+┃                 │          (\\_/)               │                            ┃
+┃                 │         (o,o)                │                            ┃
+┃                 │         (")(")~⚡             │                            ┃
+┃                 │          ~~~                 │                            ┃
+┃                 │                              │                            ┃
+┃                 │  HP: 30/30                   │                            ┃
+┃                 │  ████████████████████        │                            ┃
+┃                 └──────────────────────────────┘                            ┃
+┃                                                                              ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+═══════════════════════════════════════════════════════════════════════════════
+
+  Sparky usou Thunder Shock!
+  Causou 12 de dano!
+
+  Ações:
+  ▶ Fight ◀     Catch       Party       Flee
+
+═══════════════════════════════════════════════════════════════════════════════
+
+
+CARACTERÍSTICAS DO SISTEMA DE BATALHA:
+
+✨ Arte ASCII das Criaturas
+   - Cada criatura tem sprite único de 4 linhas
+   - Cores baseadas no tipo elemental
+   - Animações sutis (futuro)
+
+📊 Barras de HP Dinâmicas
+   - Verde (> 50% HP)
+   - Amarelo (20-50% HP)
+   - Vermelho (< 20% HP)
+
+🎨 Design Profissional
+   - Boxes com bordas Unicode
+   - Layout limpo e organizado
+   - Mensagens de batalha integradas
+
+🎮 Interface Intuitiva
+   - Opções claras
+   - Navegação com setas
+   - Feedback visual imediato
+
+═══════════════════════════════════════════════════════════════════════════════
+
+COMPARAÇÃO: ANTES vs DEPOIS
+
+ANTES:
+═══ BATALHA ═══
+
+SELVAGEM: Flamepup (Lv.5)
+HP: 25/35
+[████████████░░░░░░░░]
+
+SEU: Sparky (Lv.5)
+HP: 30/30
+[████████████████████]
+
+--- Log ---
+Sparky usou Thunder Shock!
+Causou 12 de dano!
+
+[Fight] [Catch] [Flee]
+
+
+DEPOIS:
+(Veja acima - Arte ASCII completa das criaturas!)
+
+═══════════════════════════════════════════════════════════════════════════════
+
+GALERIA DE CRIATURAS:
+
+Electric Type (Sparkrat):          Fire Type (Flamepup):
+   (\\_/)                              /\_/\
+  (o,o)                              ( ^.^)
+  (")(")~⚡                            ) ~ (
+   ~~~                               /|~λ~|\
+
+Water Type (Aquatick):            Grass Type (Leafwig):
+   .---.                             \|/
+  ( o.o)                            -<o.o>-
+  \~~~~/                             /|\
+ ~~|  |~~                             ||
+
+Rock Type (Stonebug):             Evolved (Voltmouse):
+  .===.                              /\_/\
+ ((o.o))                            (O.O)⚡
+  '==='                             ⚡>~~~<⚡
+  || ||                              /| |\
+
+═══════════════════════════════════════════════════════════════════════════════
+
+TOTALMENTE CUSTOMIZÁVEL!
+
+Edite data/creatures.json para criar suas próprias criaturas com arte ASCII!
+
+Exemplo:
+{
+  "dragonfire": {
+    "name": "Dragonfire",
+    "ascii_art": [
+      "  /\\_/\\  ",
+      " <(O.O)> ",
+      "  >λλλ<  ",
+      " /|λλλ|\\ "
+    ],
+    ...
+  }
+}
+
+═══════════════════════════════════════════════════════════════════════════════

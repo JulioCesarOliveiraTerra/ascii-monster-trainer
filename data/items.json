@@ -1,0 +1,290 @@
+{
+  "_comment": "Itens usáveis com scripts customizados",
+  "_usage": "Pode ser usado em batalha ou no mundo",
+
+  "potion": {
+    "id": "potion",
+    "name": "Potion",
+    "description": "Restaura 20 HP de uma criatura.",
+    "type": "healing",
+    "usable_in_battle": true,
+    "usable_outside_battle": true,
+    "target": "single_ally",
+    "script": "heal_creature(target, 20, battle); battle.add_log(f'{target.name} recuperou 20 HP!') if battle else None"
+  },
+
+  "super_potion": {
+    "id": "super_potion",
+    "name": "Super Potion",
+    "description": "Restaura 50 HP de uma criatura.",
+    "type": "healing",
+    "usable_in_battle": true,
+    "usable_outside_battle": true,
+    "target": "single_ally",
+    "script": "heal_creature(target, 50, battle); battle.add_log(f'{target.name} recuperou 50 HP!') if battle else None"
+  },
+
+  "hyper_potion": {
+    "id": "hyper_potion",
+    "name": "Hyper Potion",
+    "description": "Restaura 200 HP de uma criatura.",
+    "type": "healing",
+    "usable_in_battle": true,
+    "usable_outside_battle": true,
+    "target": "single_ally",
+    "script": "heal_creature(target, 200, battle); battle.add_log(f'{target.name} recuperou 200 HP!') if battle else None"
+  },
+
+  "max_potion": {
+    "id": "max_potion",
+    "name": "Max Potion",
+    "description": "Restaura todo o HP de uma criatura.",
+    "type": "healing",
+    "usable_in_battle": true,
+    "usable_outside_battle": true,
+    "target": "single_ally",
+    "script": "heal_amount = target.stats.max_hp - target.stats.hp; heal_creature(target, heal_amount, battle); battle.add_log(f'{target.name} foi completamente curado!') if battle else None"
+  },
+
+  "revive": {
+    "id": "revive",
+    "name": "Revive",
+    "description": "Revive uma criatura desmaiada com 50% do HP.",
+    "type": "revive",
+    "usable_in_battle": false,
+    "usable_outside_battle": true,
+    "target": "fainted_ally",
+    "script": "if target.stats.hp == 0: target.stats.hp = int(target.stats.max_hp * 0.5); battle.add_log(f'{target.name} foi revivido!') if battle else None"
+  },
+
+  "max_revive": {
+    "id": "max_revive",
+    "name": "Max Revive",
+    "description": "Revive uma criatura desmaiada com HP máximo.",
+    "type": "revive",
+    "usable_in_battle": false,
+    "usable_outside_battle": true,
+    "target": "fainted_ally",
+    "script": "if target.stats.hp == 0: target.stats.hp = target.stats.max_hp; battle.add_log(f'{target.name} foi revivido com HP máximo!') if battle else None"
+  },
+
+  "full_heal": {
+    "id": "full_heal",
+    "name": "Full Heal",
+    "description": "Cura todos os status effects de uma criatura.",
+    "type": "status_cure",
+    "usable_in_battle": true,
+    "usable_outside_battle": true,
+    "target": "single_ally",
+    "script": "if hasattr(target, 'status_effects'): target.status_effects = []; battle.add_log(f'Status de {target.name} foram curados!') if battle else None"
+  },
+
+  "antidote": {
+    "id": "antidote",
+    "name": "Antidote",
+    "description": "Cura envenenamento.",
+    "type": "status_cure",
+    "usable_in_battle": true,
+    "usable_outside_battle": true,
+    "target": "single_ally",
+    "script": "remove_status_effect(target, 'poison', battle)"
+  },
+
+  "paralyze_heal": {
+    "id": "paralyze_heal",
+    "name": "Paralyze Heal",
+    "description": "Cura paralisia.",
+    "type": "status_cure",
+    "usable_in_battle": true,
+    "usable_outside_battle": true,
+    "target": "single_ally",
+    "script": "remove_status_effect(target, 'paralysis', battle); if has_status_effect(target, 'paralysis'): apply_stat_change(target, 'speed', 2.0, battle)"
+  },
+
+  "burn_heal": {
+    "id": "burn_heal",
+    "name": "Burn Heal",
+    "description": "Cura queimadura.",
+    "type": "status_cure",
+    "usable_in_battle": true,
+    "usable_outside_battle": true,
+    "target": "single_ally",
+    "script": "remove_status_effect(target, 'burn', battle)"
+  },
+
+  "x_attack": {
+    "id": "x_attack",
+    "name": "X Attack",
+    "description": "Aumenta Attack em 50% durante a batalha.",
+    "type": "stat_boost",
+    "usable_in_battle": true,
+    "usable_outside_battle": false,
+    "target": "single_ally",
+    "script": "apply_stat_change(target, 'attack', 1.5, battle)"
+  },
+
+  "x_defense": {
+    "id": "x_defense",
+    "name": "X Defense",
+    "description": "Aumenta Defense em 50% durante a batalha.",
+    "type": "stat_boost",
+    "usable_in_battle": true,
+    "usable_outside_battle": false,
+    "target": "single_ally",
+    "script": "apply_stat_change(target, 'defense', 1.5, battle)"
+  },
+
+  "x_speed": {
+    "id": "x_speed",
+    "name": "X Speed",
+    "description": "Aumenta Speed em 50% durante a batalha.",
+    "type": "stat_boost",
+    "usable_in_battle": true,
+    "usable_outside_battle": false,
+    "target": "single_ally",
+    "script": "apply_stat_change(target, 'speed', 1.5, battle)"
+  },
+
+  "x_special": {
+    "id": "x_special",
+    "name": "X Special",
+    "description": "Aumenta Special Attack em 50% durante a batalha.",
+    "type": "stat_boost",
+    "usable_in_battle": true,
+    "usable_outside_battle": false,
+    "target": "single_ally",
+    "script": "apply_stat_change(target, 'special_attack', 1.5, battle)"
+  },
+
+  "guard_spec": {
+    "id": "guard_spec",
+    "name": "Guard Spec",
+    "description": "Impede redução de stats durante 5 turnos.",
+    "type": "protection",
+    "usable_in_battle": true,
+    "usable_outside_battle": false,
+    "target": "single_ally",
+    "script": "add_status_effect(target, 'guard_spec', 5, battle)"
+  },
+
+  "dire_hit": {
+    "id": "dire_hit",
+    "name": "Dire Hit",
+    "description": "Aumenta chance de acerto crítico durante a batalha.",
+    "type": "stat_boost",
+    "usable_in_battle": true,
+    "usable_outside_battle": false,
+    "target": "single_ally",
+    "script": "add_status_effect(target, 'dire_hit', -1, battle); battle.add_log(f'{target.name} está focado!')"
+  },
+
+  "elixir": {
+    "id": "elixir",
+    "name": "Elixir",
+    "description": "Restaura 10 PP de todos os movimentos.",
+    "type": "pp_restore",
+    "usable_in_battle": true,
+    "usable_outside_battle": true,
+    "target": "single_ally",
+    "script": "battle.add_log(f'PP de {target.name} foi restaurado!') if battle else None"
+  },
+
+  "max_elixir": {
+    "id": "max_elixir",
+    "name": "Max Elixir",
+    "description": "Restaura todo o PP de todos os movimentos.",
+    "type": "pp_restore",
+    "usable_in_battle": true,
+    "usable_outside_battle": true,
+    "target": "single_ally",
+    "script": "battle.add_log(f'Todo PP de {target.name} foi restaurado!') if battle else None"
+  },
+
+  "rare_candy": {
+    "id": "rare_candy",
+    "name": "Rare Candy",
+    "description": "Aumenta o nível da criatura em 1.",
+    "type": "level_up",
+    "usable_in_battle": false,
+    "usable_outside_battle": true,
+    "target": "single_ally",
+    "script": "target.stats.level_up(); battle.add_log(f'{target.name} subiu para nível {target.stats.level}!') if battle else None"
+  },
+
+  "hp_up": {
+    "id": "hp_up",
+    "name": "HP Up",
+    "description": "Aumenta permanentemente o HP máximo em 10.",
+    "type": "vitamin",
+    "usable_in_battle": false,
+    "usable_outside_battle": true,
+    "target": "single_ally",
+    "script": "target.stats.max_hp += 10; target.stats.hp += 10; battle.add_log(f'HP máximo de {target.name} aumentou!') if battle else None"
+  },
+
+  "protein": {
+    "id": "protein",
+    "name": "Protein",
+    "description": "Aumenta permanentemente o Attack em 2.",
+    "type": "vitamin",
+    "usable_in_battle": false,
+    "usable_outside_battle": true,
+    "target": "single_ally",
+    "script": "target.stats.attack += 2; battle.add_log(f'Attack de {target.name} aumentou!') if battle else None"
+  },
+
+  "iron": {
+    "id": "iron",
+    "name": "Iron",
+    "description": "Aumenta permanentemente o Defense em 2.",
+    "type": "vitamin",
+    "usable_in_battle": false,
+    "usable_outside_battle": true,
+    "target": "single_ally",
+    "script": "target.stats.defense += 2; battle.add_log(f'Defense de {target.name} aumentou!') if battle else None"
+  },
+
+  "carbos": {
+    "id": "carbos",
+    "name": "Carbos",
+    "description": "Aumenta permanentemente o Speed em 2.",
+    "type": "vitamin",
+    "usable_in_battle": false,
+    "usable_outside_battle": true,
+    "target": "single_ally",
+    "script": "target.stats.speed += 2; battle.add_log(f'Speed de {target.name} aumentou!') if battle else None"
+  },
+
+  "calcium": {
+    "id": "calcium",
+    "name": "Calcium",
+    "description": "Aumenta permanentemente o Special Attack em 2.",
+    "type": "vitamin",
+    "usable_in_battle": false,
+    "usable_outside_battle": true,
+    "target": "single_ally",
+    "script": "target.stats.special_attack += 2; battle.add_log(f'Special Attack de {target.name} aumentou!') if battle else None"
+  },
+
+  "zinc": {
+    "id": "zinc",
+    "name": "Zinc",
+    "description": "Aumenta permanentemente o Special Defense em 2.",
+    "type": "vitamin",
+    "usable_in_battle": false,
+    "usable_outside_battle": true,
+    "target": "single_ally",
+    "script": "target.stats.special_defense += 2; battle.add_log(f'Special Defense de {target.name} aumentou!') if battle else None"
+  },
+
+  "sacred_ash": {
+    "id": "sacred_ash",
+    "name": "Sacred Ash",
+    "description": "Revive todas as criaturas desmaiadas com HP máximo.",
+    "type": "revive",
+    "usable_in_battle": false,
+    "usable_outside_battle": true,
+    "target": "all_fainted",
+    "script": "for creature in player.party: if creature.stats.hp == 0: creature.stats.hp = creature.stats.max_hp; battle.add_log('Todas as criaturas foram revividas!') if battle else None"
+  }
+}

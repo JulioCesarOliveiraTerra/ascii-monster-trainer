@@ -1,0 +1,23 @@
+{
+  "_comment": "NPCs e treinadores do jogo. Adicione novos NPCs aqui!",
+  "_example": {
+    "name": "Trainer Name",
+    "symbol": "T",
+    "color": [100, 100, 255],
+    "dialog_before_battle": "Let's battle!",
+    "dialog_after_battle": "You're strong!",
+    "party": [
+      {
+        "species": "sparkrat",
+        "level": 10,
+        "nickname": null
+      }
+    ],
+    "position": {
+      "map": "starter_map",
+      "x": 25,
+      "y": 15
+    },
+    "defeated": false
+  }
+}

@@ -1,0 +1,234 @@
+{
+  "_comment": "Habilidades das criaturas com scripts customizados",
+  "_usage": "Referenciado em creatures.json via 'ability' field",
+
+  "none": {
+    "id": "none",
+    "name": "None",
+    "description": "Sem habilidade especial."
+  },
+
+  "intimidate": {
+    "id": "intimidate",
+    "name": "Intimidate",
+    "description": "Ao entrar em batalha, reduz o Attack do oponente em 25%.",
+    "trigger": "on_enter",
+    "script": "apply_stat_change(defender, 'attack', 0.75, battle); battle.add_log(f'{attacker.name} intimidou {defender.name}!')"
+  },
+
+  "flash_fire": {
+    "id": "flash_fire",
+    "name": "Flash Fire",
+    "description": "Absorve ataques Fire, aumentando o próprio Special Attack em 50%.",
+    "trigger": "on_receive_damage",
+    "script": "if move and move.element_type == 'Fire': ctx.damage = 0; apply_stat_change(defender, 'special_attack', 1.5, battle); battle.add_log(f'{defender.name} absorveu as chamas!')"
+  },
+
+  "water_absorb": {
+    "id": "water_absorb",
+    "name": "Water Absorb",
+    "description": "Absorve ataques Water, recuperando HP ao invés de tomar dano.",
+    "trigger": "on_receive_damage",
+    "script": "if move and move.element_type == 'Water': heal_amount = int(defender.stats.max_hp * 0.25); heal_creature(defender, heal_amount, battle); ctx.damage = 0; battle.add_log(f'{defender.name} absorveu a água!')"
+  },
+
+  "overgrow": {
+    "id": "overgrow",
+    "name": "Overgrow",
+    "description": "Quando HP está abaixo de 33%, movimentos Grass ganham 50% mais poder.",
+    "trigger": "on_deal_damage",
+    "script": "hp_percent = attacker.stats.hp / attacker.stats.max_hp; if hp_percent < 0.33 and move and move.element_type == 'Grass': ctx.damage = int(damage * 1.5); battle.add_log(f'Overgrow ativado!')"
+  },
+
+  "blaze": {
+    "id": "blaze",
+    "name": "Blaze",
+    "description": "Quando HP está abaixo de 33%, movimentos Fire ganham 50% mais poder.",
+    "trigger": "on_deal_damage",
+    "script": "hp_percent = attacker.stats.hp / attacker.stats.max_hp; if hp_percent < 0.33 and move and move.element_type == 'Fire': ctx.damage = int(damage * 1.5); battle.add_log(f'Blaze ativado!')"
+  },
+
+  "torrent": {
+    "id": "torrent",
+    "name": "Torrent",
+    "description": "Quando HP está abaixo de 33%, movimentos Water ganham 50% mais poder.",
+    "trigger": "on_deal_damage",
+    "script": "hp_percent = attacker.stats.hp / attacker.stats.max_hp; if hp_percent < 0.33 and move and move.element_type == 'Water': ctx.damage = int(damage * 1.5); battle.add_log(f'Torrent ativado!')"
+  },
+
+  "static": {
+    "id": "static",
+    "name": "Static",
+    "description": "Quando atingido por ataque físico, 30% de chance de paralisar o atacante.",
+    "trigger": "on_receive_damage",
+    "script": "if move and move.is_physical and random_chance(30): add_status_effect(attacker, 'paralysis', -1, battle); apply_stat_change(attacker, 'speed', 0.5, battle); battle.add_log(f'{attacker.name} foi paralisado!')"
+  },
+
+  "poison_point": {
+    "id": "poison_point",
+    "name": "Poison Point",
+    "description": "Quando atingido por ataque físico, 30% de chance de envenenar o atacante.",
+    "trigger": "on_receive_damage",
+    "script": "if move and move.is_physical and random_chance(30): add_status_effect(attacker, 'poison', -1, battle); battle.add_log(f'{attacker.name} foi envenenado!')"
+  },
+
+  "sturdy": {
+    "id": "sturdy",
+    "name": "Sturdy",
+    "description": "Se HP estiver cheio, sobrevive com 1 HP a um ataque que causaria KO.",
+    "trigger": "on_receive_damage",
+    "script": "if defender.stats.hp == defender.stats.max_hp and damage >= defender.stats.hp: ctx.damage = defender.stats.hp - 1; battle.add_log(f'{defender.name} resistiu com Sturdy!')"
+  },
+
+  "levitate": {
+    "id": "levitate",
+    "name": "Levitate",
+    "description": "Imune a ataques do tipo Ground (Rock no nosso sistema).",
+    "trigger": "on_receive_damage",
+    "script": "if move and move.element_type == 'Rock': ctx.damage = 0; battle.add_log(f'{defender.name} está flutuando!')"
+  },
+
+  "regenerator": {
+    "id": "regenerator",
+    "name": "Regenerator",
+    "description": "Recupera 33% do HP máximo ao sair de batalha.",
+    "trigger": "on_exit",
+    "script": "heal_amount = int(attacker.stats.max_hp * 0.33); heal_creature(attacker, heal_amount, battle)"
+  },
+
+  "guts": {
+    "id": "guts",
+    "name": "Guts",
+    "description": "Quando afetado por status, Attack aumenta em 50%.",
+    "trigger": "on_deal_damage",
+    "script": "if hasattr(attacker, 'status_effects') and len(attacker.status_effects) > 0: ctx.damage = int(damage * 1.5); battle.add_log(f'Guts ativado!')"
+  },
+
+  "marvel_scale": {
+    "id": "marvel_scale",
+    "name": "Marvel Scale",
+    "description": "Quando afetado por status, Defense aumenta em 50%.",
+    "trigger": "on_receive_damage",
+    "script": "if hasattr(defender, 'status_effects') and len(defender.status_effects) > 0: ctx.damage = int(damage * 0.67); battle.add_log(f'Marvel Scale ativado!')"
+  },
+
+  "technician": {
+    "id": "technician",
+    "name": "Technician",
+    "description": "Movimentos com power <= 60 ganham 50% mais poder.",
+    "trigger": "on_deal_damage",
+    "script": "if move and move.power > 0 and move.power <= 60: ctx.damage = int(damage * 1.5)"
+  },
+
+  "huge_power": {
+    "id": "huge_power",
+    "name": "Huge Power",
+    "description": "Dobra o Attack da criatura.",
+    "trigger": "on_enter",
+    "script": "apply_stat_change(attacker, 'attack', 2.0, None)"
+  },
+
+  "magic_guard": {
+    "id": "magic_guard",
+    "name": "Magic Guard",
+    "description": "Imune a dano indireto (recoil, status effects, etc).",
+    "trigger": "passive",
+    "script": ""
+  },
+
+  "shield_dust": {
+    "id": "shield_dust",
+    "name": "Shield Dust",
+    "description": "Imune a efeitos secundários de movimentos.",
+    "trigger": "passive",
+    "script": ""
+  },
+
+  "moxie": {
+    "id": "moxie",
+    "name": "Moxie",
+    "description": "Ao derrotar um oponente, Attack aumenta em 50%.",
+    "trigger": "on_defeat_opponent",
+    "script": "apply_stat_change(attacker, 'attack', 1.5, battle); battle.add_log(f'{attacker.name} ganhou confiança!')"
+  },
+
+  "speed_boost": {
+    "id": "speed_boost",
+    "name": "Speed Boost",
+    "description": "A cada turno, Speed aumenta em 25%.",
+    "trigger": "on_turn_end",
+    "script": "apply_stat_change(attacker, 'speed', 1.25, battle)"
+  },
+
+  "tough_claws": {
+    "id": "tough_claws",
+    "name": "Tough Claws",
+    "description": "Movimentos físicos ganham 30% mais poder.",
+    "trigger": "on_deal_damage",
+    "script": "if move and move.is_physical: ctx.damage = int(damage * 1.3)"
+  },
+
+  "adaptability": {
+    "id": "adaptability",
+    "name": "Adaptability",
+    "description": "STAB bonus aumenta de 1.5x para 2x.",
+    "trigger": "on_deal_damage",
+    "script": "if move and move.element_type == attacker.element_type: ctx.damage = int(damage * 1.33)"
+  },
+
+  "skill_link": {
+    "id": "skill_link",
+    "name": "Skill Link",
+    "description": "Movimentos multi-hit sempre atingem o máximo de vezes.",
+    "trigger": "passive",
+    "script": ""
+  },
+
+  "iron_fist": {
+    "id": "iron_fist",
+    "name": "Iron Fist",
+    "description": "Movimentos de soco ganham 20% mais poder.",
+    "trigger": "on_deal_damage",
+    "script": "punch_moves = ['drain_punch', 'lucky_punch']; if move and move.name.lower() in punch_moves: ctx.damage = int(damage * 1.2)"
+  },
+
+  "sheer_force": {
+    "id": "sheer_force",
+    "name": "Sheer Force",
+    "description": "Remove efeitos secundários dos movimentos, mas aumenta poder em 30%.",
+    "trigger": "on_deal_damage",
+    "script": "if move and hasattr(move, 'script') and move.script: ctx.damage = int(damage * 1.3)"
+  },
+
+  "sand_rush": {
+    "id": "sand_rush",
+    "name": "Sand Rush",
+    "description": "Dobra o Speed em tempestade de areia.",
+    "trigger": "passive",
+    "script": ""
+  },
+
+  "rain_dish": {
+    "id": "rain_dish",
+    "name": "Rain Dish",
+    "description": "Recupera HP gradualmente durante chuva.",
+    "trigger": "on_turn_end",
+    "script": "if hasattr(battle, 'weather') and battle.weather == 'rain': heal_amount = int(attacker.stats.max_hp * 0.0625); heal_creature(attacker, heal_amount, battle)"
+  },
+
+  "solar_power": {
+    "id": "solar_power",
+    "name": "Solar Power",
+    "description": "Em sol forte, Special Attack aumenta 50% mas perde HP a cada turno.",
+    "trigger": "on_turn_end",
+    "script": "if hasattr(battle, 'weather') and battle.weather == 'sun': apply_damage(attacker, int(attacker.stats.max_hp * 0.125), None)"
+  },
+
+  "download": {
+    "id": "download",
+    "name": "Download",
+    "description": "Ao entrar, compara Defense vs Special Defense do oponente e aumenta o stat apropriado.",
+    "trigger": "on_enter",
+    "script": "if defender.stats.defense < defender.stats.special_defense: apply_stat_change(attacker, 'attack', 1.5, battle); else: apply_stat_change(attacker, 'special_attack', 1.5, battle)"
+  }
+}

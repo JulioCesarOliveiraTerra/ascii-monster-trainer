@@ -1,0 +1,72 @@
+{
+  "grass": {
+    "symbol": ".",
+    "name": "Grass",
+    "color": [34, 139, 34],
+    "walkable": true,
+    "encounter_rate": 0.05
+  },
+  "tall_grass": {
+    "symbol": ",",
+    "name": "Tall Grass",
+    "color": [0, 100, 0],
+    "walkable": true,
+    "encounter_rate": 0.15
+  },
+  "water": {
+    "symbol": "~",
+    "name": "Water",
+    "color": [30, 144, 255],
+    "walkable": false,
+    "encounter_rate": 0.0
+  },
+  "tree": {
+    "symbol": "♣",
+    "name": "Tree",
+    "color": [34, 139, 34],
+    "walkable": false,
+    "encounter_rate": 0.0
+  },
+  "rock": {
+    "symbol": "▲",
+    "name": "Rock",
+    "color": [128, 128, 128],
+    "walkable": false,
+    "encounter_rate": 0.0
+  },
+  "road": {
+    "symbol": "=",
+    "name": "Road",
+    "color": [139, 69, 19],
+    "walkable": true,
+    "encounter_rate": 0.0
+  },
+  "floor": {
+    "symbol": "·",
+    "name": "Floor",
+    "color": [200, 200, 200],
+    "walkable": true,
+    "encounter_rate": 0.0
+  },
+  "wall": {
+    "symbol": "█",
+    "name": "Wall",
+    "color": [100, 100, 100],
+    "walkable": false,
+    "encounter_rate": 0.0
+  },
+  "door": {
+    "symbol": "+",
+    "name": "Door",
+    "color": [139, 69, 19],
+    "walkable": true,
+    "encounter_rate": 0.0
+  },
+  "center": {
+    "symbol": "H",
+    "name": "Monster Center",
+    "color": [255, 0, 0],
+    "walkable": true,
+    "encounter_rate": 0.0
+  }
+}
